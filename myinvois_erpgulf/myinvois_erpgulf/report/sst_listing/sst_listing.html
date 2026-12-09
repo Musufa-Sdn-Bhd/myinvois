@@ -1,0 +1,58 @@
+<style>
+	.sst-l { font-size: 9px; }
+	.sst-l h2 { text-align: center; margin: 0; font-size: 16px; }
+	.sst-l .sub { text-align: center; margin-bottom: 8px; font-size: 12px; }
+	.sst-l table { width: 100%; border-collapse: collapse; }
+	.sst-l th { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 3px; text-align: left; }
+	.sst-l td { padding: 2px 3px; vertical-align: top; }
+	.sst-l .r { text-align: right; }
+	.sst-l .grp td { font-weight: bold; padding-top: 6px; }
+	.sst-l .tot td.t { border-top: 1px solid #000; border-bottom: 3px double #000; font-weight: bold; }
+	.sst-l .page { page-break-before: always; }
+</style>
+{% var fmt = function(v) { return format_number(v || 0, null, 2); }; %}
+<div class="sst-l">
+	<h2>SST Listing</h2>
+	<div class="sub">
+		{%= filters.company %}<br>
+		For the period {%= frappe.datetime.str_to_user(filters.from_date) %} to {%= frappe.datetime.str_to_user(filters.to_date) %}
+	</div>
+	<table>
+		<thead><tr>
+			<th>Date</th><th>Doc No</th><th>Company Name</th><th>Description</th><th>Tariff Code</th>
+			<th class="r">Tax Type</th><th class="r">Tax Rate</th><th class="r">Amount</th><th class="r">Tax Amt</th><th class="r">Total Amount</th>
+		</tr></thead>
+		<tbody>
+		{% for (var i = 0; i < data.length; i++) { var d = data[i]; %}
+			{% if (d.bold && !d.is_total) { %}
+				<tr class="grp"><td colspan="10">{%= d.description %}</td></tr>
+			{% } else if (d.is_total) { %}
+				<tr class="tot"><td colspan="5"></td><td class="r t" colspan="2">{%= d.tax_code %}</td>
+					<td class="r t">{%= fmt(d.amount) %}</td><td class="r t">{%= fmt(d.tax_amount) %}</td><td class="r t">{%= fmt(d.total) %}</td></tr>
+			{% } else { %}
+				<tr>
+					<td>{%= frappe.datetime.str_to_user(d.posting_date) %}</td><td>{%= d.voucher_no %}</td><td>{%= d.party_name || "" %}</td>
+					<td>{%= d.description || "" %}</td><td>{%= d.tariff_code || "" %}</td><td class="r">{%= d.tax_code %}</td>
+					<td class="r">{%= d.tax_rate ? (d.tax_rate + "%") : "" %}</td><td class="r">{%= fmt(d.amount) %}</td>
+					<td class="r">{%= fmt(d.tax_amount) %}</td><td class="r">{%= fmt(d.total) %}</td>
+				</tr>
+			{% } %}
+		{% } %}
+		</tbody>
+	</table>
+
+	<div class="page">
+		<h2>Summary By Tariff</h2>
+		<table>
+			<thead><tr><th>Tax Type</th><th>Tax Description</th><th class="r">Tax Rate</th><th class="r">Amount</th><th class="r">Tax Amt</th><th class="r">Total Amount</th></tr></thead>
+			<tbody>
+			{% var ta = 0, tt = 0, tg = 0; %}
+			{% for (var i = 0; i < data.length; i++) { var d = data[i]; if (!d.is_total) continue; ta += d.amount; tt += d.tax_amount; tg += d.total; %}
+				<tr><td>{%= d.code %}</td><td>{%= d.code_description %}</td><td class="r">{%= d.code_rate ? (d.code_rate + "%") : "" %}</td>
+					<td class="r">{%= fmt(d.amount) %}</td><td class="r">{%= fmt(d.tax_amount) %}</td><td class="r">{%= fmt(d.total) %}</td></tr>
+			{% } %}
+				<tr class="tot"><td colspan="2"></td><td class="r t">Total</td><td class="r t">{%= fmt(ta) %}</td><td class="r t">{%= fmt(tt) %}</td><td class="r t">{%= fmt(tg) %}</td></tr>
+			</tbody>
+		</table>
+	</div>
+</div>

@@ -74,7 +74,25 @@ sudo service supervisor restart
 
 3️⃣ Confirm the LHDN app is listed
 
-**📈 Project Status**
+**🧾 SST: Service Tax listing and SST-02 return**
+
+For companies with an SST registration number (Company → SST Number):
+
+- **SST Tax Code** (Malaysia Compliance → SST): the Customs service tax codes are created on install/migrate
+  (SV default, SVE, SVGR, SVOE, SVZ, SUV, SVBD, OS; purchase PSV, PSVE, IMSV, IMSVE, DTR). Each code has a
+  basis (Payment / Accrual) and the SST-02 box it goes to. **OS** (out of scope, e.g. disbursements) is never reported.
+- Every Sales / Purchase Invoice line gets a code on save: the line's Item Tax Template code always applies,
+  else the code entered on the line, else the invoice's code (fetched from the customer's / supplier's
+  *Default SST Tax Code*, e.g. SVE for B2B-exempt customers), else the default code.
+- **SST Listing** report: lines per code for a period. Payment-basis codes (SV, SVE, …) are reported when
+  the customer pays (Payment Entry, Journal Entry or POS), in proportion to the amount received, with the
+  receipt reference. Accrual codes are reported by invoice date, credit notes as negatives.
+- **SST-02 Return**: pick company and taxable period; Parts B1, B2 (11c 6%, 11d 8%, 13a credit notes,
+  13c, 13d), D (18c1 B2B, 18c2 group relief, 18c3 other exemption, 18d non-taxable) are filled from the
+  listing and can be adjusted (11e cards, 13b, 13A, penalty). Totals 12/14/16 and the due date are
+  calculated. Submit, cancel and amend; prints in the Customs SST-02 layout.
+
+
 
 Feature Details 🔓 License MIT (Or another license)
 

@@ -1,0 +1,446 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 15:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "part_a_section",
+  "naming_series",
+  "company",
+  "sst_registration_no",
+  "company_name",
+  "return_type",
+  "is_amendment",
+  "column_break_a",
+  "from_date",
+  "to_date",
+  "due_date",
+  "amended_from",
+  "part_b1_section",
+  "services",
+  "total_value_of_work",
+  "column_break_b1a",
+  "total_free_service",
+  "column_break_b1b",
+  "total_taxable_service",
+  "part_b2_section",
+  "taxable_service_6",
+  "taxable_service_8",
+  "group_h_cards",
+  "column_break_b2a",
+  "tax_service_6",
+  "tax_service_8",
+  "tax_group_h",
+  "section_break_12",
+  "total_tax_payable",
+  "credit_note_deduction",
+  "sales_tax_deduction",
+  "service_tax_deduction",
+  "bad_debt_relief",
+  "sales_tax_deduction_adjustment",
+  "column_break_14",
+  "tax_payable_before_penalty",
+  "penalty_rate",
+  "penalty_amount",
+  "grand_total",
+  "part_d_section",
+  "b2b_exempt_services",
+  "group_relief_services",
+  "other_exempt_services",
+  "column_break_d",
+  "total_exempt_services",
+  "non_taxable_services",
+  "part_f_section",
+  "declarant_name",
+  "declarant_id_no",
+  "column_break_f",
+  "declarant_designation",
+  "declarant_phone",
+  "declaration_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "part_a_section",
+   "fieldtype": "Section Break",
+   "label": "Part A: Registered Person Particulars"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SST02-.YYYY.-",
+   "default": "SST02-.YYYY.-",
+   "reqd": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "remember_last_selected_value": 1
+  },
+  {
+   "fieldname": "sst_registration_no",
+   "fieldtype": "Data",
+   "label": "SST Registration No.",
+   "fetch_from": "company.custom_sst_number",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "(2) Name of Registered Person",
+   "fetch_from": "company.company_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "return_type",
+   "fieldtype": "Select",
+   "label": "(1) Type of Return",
+   "options": "Service Tax",
+   "default": "Service Tax",
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_amendment",
+   "fieldtype": "Check",
+   "label": "Amendment (Pindaan)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "(3) Taxable Period From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Taxable Period Until",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "(4) Return and Payment Due Date",
+   "read_only": 1,
+   "description": "Last day of the month following the taxable period."
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "SST-02 Return",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "part_b1_section",
+   "fieldtype": "Section Break",
+   "label": "Part B1: Service Details"
+  },
+  {
+   "fieldname": "services",
+   "fieldtype": "Table",
+   "label": "Services",
+   "options": "SST-02 Return Service"
+  },
+  {
+   "fieldname": "total_value_of_work",
+   "fieldtype": "Currency",
+   "label": "Total (8)",
+   "read_only": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_b1a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_free_service",
+   "fieldtype": "Currency",
+   "label": "Total (9)",
+   "read_only": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_b1b",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_taxable_service",
+   "fieldtype": "Currency",
+   "label": "Total (10)",
+   "read_only": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "part_b2_section",
+   "fieldtype": "Section Break",
+   "label": "Part B2: Value of Tax Payable for Services"
+  },
+  {
+   "fieldname": "taxable_service_6",
+   "fieldtype": "Currency",
+   "label": "11(c) Taxable Services at 6%: Value",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "taxable_service_8",
+   "fieldtype": "Currency",
+   "label": "11(d) Taxable Services at 8%: Value",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "group_h_cards",
+   "fieldtype": "Int",
+   "label": "11(e) Taxable Services Item 1, Group H: No. of Cards"
+  },
+  {
+   "fieldname": "column_break_b2a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_service_6",
+   "fieldtype": "Currency",
+   "label": "11(c) Tax Payable at 6%",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "tax_service_8",
+   "fieldtype": "Currency",
+   "label": "11(d) Tax Payable at 8%",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "tax_group_h",
+   "fieldtype": "Currency",
+   "label": "11(e) Tax Payable (RM 25 per card)",
+   "read_only": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_tax_payable",
+   "fieldtype": "Currency",
+   "label": "(12) Total Value of Tax Payable",
+   "read_only": 1,
+   "options": "Company:company:default_currency",
+   "description": "11(c) + 11(d) + 11(e)"
+  },
+  {
+   "fieldname": "credit_note_deduction",
+   "fieldtype": "Currency",
+   "label": "13(a) Tax Deduction from Credit Note",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "sales_tax_deduction",
+   "fieldtype": "Currency",
+   "label": "13(b) Sales Tax Deduction",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "service_tax_deduction",
+   "fieldtype": "Currency",
+   "label": "13(c) Service Tax Deduction",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "bad_debt_relief",
+   "fieldtype": "Currency",
+   "label": "13(d) Total Tax Value of Bad Debt Relief",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "sales_tax_deduction_adjustment",
+   "fieldtype": "Currency",
+   "label": "13A Adjustment under Sales Tax Deduction",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_payable_before_penalty",
+   "fieldtype": "Currency",
+   "label": "(14) Total Tax Payable Before Penalty",
+   "read_only": 1,
+   "options": "Company:company:default_currency",
+   "description": "(12) - 13(a) - 13(b) - 13(c) - 13(d) - 13A"
+  },
+  {
+   "fieldname": "penalty_rate",
+   "fieldtype": "Percent",
+   "label": "(15) Penalty Rate"
+  },
+  {
+   "fieldname": "penalty_amount",
+   "fieldtype": "Currency",
+   "label": "(15) Penalty Amount",
+   "options": "Company:company:default_currency",
+   "description": "Calculated from the rate when a rate is set."
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "(16) Total Tax Payable Inclusive Penalty",
+   "read_only": 1,
+   "options": "Company:company:default_currency",
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "part_d_section",
+   "fieldtype": "Section Break",
+   "label": "Part D: Services Exempted from Tax / Non-taxable Services"
+  },
+  {
+   "fieldname": "b2b_exempt_services",
+   "fieldtype": "Currency",
+   "label": "18(c)(1) Provision of Registered Person to Registered Person (B2B)",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "group_relief_services",
+   "fieldtype": "Currency",
+   "label": "18(c)(2) Group Relief",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "other_exempt_services",
+   "fieldtype": "Currency",
+   "label": "18(c)(3) Other Exemption",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_d",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_exempt_services",
+   "fieldtype": "Currency",
+   "label": "18(c) Total Value of Exempted Taxable Services",
+   "read_only": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "non_taxable_services",
+   "fieldtype": "Currency",
+   "label": "18(d) Total Value of Non-Taxable Services",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "part_f_section",
+   "fieldtype": "Section Break",
+   "label": "Part F: Declaration"
+  },
+  {
+   "fieldname": "declarant_name",
+   "fieldtype": "Data",
+   "label": "(23) Name of Declarant"
+  },
+  {
+   "fieldname": "declarant_id_no",
+   "fieldtype": "Data",
+   "label": "(24) Identity Card / Passport No."
+  },
+  {
+   "fieldname": "column_break_f",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "declarant_designation",
+   "fieldtype": "Data",
+   "label": "(25) Designation of Declarant"
+  },
+  {
+   "fieldname": "declarant_phone",
+   "fieldtype": "Data",
+   "label": "(26) Telephone No.",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "declaration_date",
+   "fieldtype": "Date",
+   "label": "(22) Date"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-10 15:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Myinvois Erpgulf",
+ "name": "SST-02 Return",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "autoname": "naming_series:",
+ "track_changes": 1,
+ "title_field": "company",
+ "search_fields": "company,from_date,to_date",
+ "default_print_format": "SST-02 Return",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "export": 1,
+   "report": 1,
+   "email": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "print": 1,
+   "export": 1,
+   "report": 1,
+   "email": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "print": 1,
+   "export": 1,
+   "report": 1,
+   "email": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "print": 1,
+   "export": 1,
+   "report": 1,
+   "email": 1
+  }
+ ]
+}

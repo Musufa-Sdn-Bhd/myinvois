@@ -56,6 +56,7 @@ app_include_js = [
 
 doc_events = {
     "Sales Invoice": {
+        "validate": "myinvois_erpgulf.myinvois_erpgulf.sst.tax_code.set_sst_tax_codes",
         "after_insert": "myinvois_erpgulf.myinvois_erpgulf.search_taxpayer.after_insert",
         "before_submit": "myinvois_erpgulf.myinvois_erpgulf.original.validate_before_submit",
         "on_submit": "myinvois_erpgulf.myinvois_erpgulf.original.submit_document_wrapper",
@@ -63,12 +64,17 @@ doc_events = {
         "after_submit": "myinvois_erpgulf.myinvois_erpgulf.createxml.after_submit",
     },
     "Purchase Invoice": {
+        "validate": "myinvois_erpgulf.myinvois_erpgulf.sst.tax_code.set_sst_tax_codes",
         "before_submit": "myinvois_erpgulf.myinvois_erpgulf.submit_purchase.validate_before_submit",
         "on_submit": "myinvois_erpgulf.myinvois_erpgulf.submit_purchase.submit_document_wrapper",
         "on_cancel": "myinvois_erpgulf.myinvois_erpgulf.cancel_doc.cancel_document_wrapper",
         "after_submit": "myinvois_erpgulf.myinvois_erpgulf.purchase_invoice.after_submit",
     },
 }
+
+# SST (Sales & Service Tax): custom fields and default Service Tax codes
+after_install = "myinvois_erpgulf.myinvois_erpgulf.sst.setup.setup_sst"
+after_migrate = "myinvois_erpgulf.myinvois_erpgulf.sst.setup.setup_sst"
 
 # Fixtures
 fixtures = [

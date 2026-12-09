@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:code",
+ "creation": "2026-12-10 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "code",
+  "description",
+  "column_break_1",
+  "transaction_type",
+  "tax_type",
+  "disabled",
+  "is_default",
+  "reporting_section",
+  "tax_rate",
+  "basis",
+  "column_break_2",
+  "sst02_field",
+  "not_reported"
+ ],
+ "fields": [
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "label": "Transaction Type",
+   "options": "Sales\nPurchase",
+   "default": "Sales",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "tax_type",
+   "fieldtype": "Select",
+   "label": "Tax Type",
+   "options": "Service Tax\nSales Tax",
+   "default": "Service Tax",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Is Default",
+   "description": "Used for invoice lines with no tax code from the line, item tax template, invoice or party. One default per transaction type."
+  },
+  {
+   "fieldname": "reporting_section",
+   "fieldtype": "Section Break",
+   "label": "Reporting"
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate",
+   "in_list_view": 1,
+   "description": "Standard rate for this code. Reports use the rate actually charged on the invoice (e.g. 6% or 8%)."
+  },
+  {
+   "fieldname": "basis",
+   "fieldtype": "Select",
+   "label": "Reporting Basis",
+   "options": "Payment\nAccrual",
+   "default": "Payment",
+   "reqd": 1,
+   "description": "Payment: reported in the period the customer pays (Service Tax default). Accrual: reported in the period of the invoice date."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sst02_field",
+   "fieldtype": "Select",
+   "label": "SST-02 Field",
+   "in_list_view": 1,
+   "options": "\n11c/d\n11e\n13c\n13d\n18c1\n18c2\n18c3\n18d",
+   "description": "11c/d taxable services at 6% / 8% \u00b7 11e Group H (charge card) \u00b7 13c service tax deduction \u00b7 13d bad debt relief \u00b7 18c1 exempt B2B \u00b7 18c2 exempt group relief \u00b7 18c3 other exemption \u00b7 18d non-taxable services. Blank: not reported in SST-02."
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.transaction_type=='Sales'",
+   "description": "Lines with this code are left out of the SST Listing and SST-02 (e.g. disbursements paid on the customer's behalf).",
+   "fieldname": "not_reported",
+   "fieldtype": "Check",
+   "label": "Out of Scope (Not Reported)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-10 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Myinvois Erpgulf",
+ "name": "SST Tax Code",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "search_fields": "description",
+ "show_title_field_in_link": 0,
+ "sort_field": "code",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "code",
+ "track_changes": 1
+}
